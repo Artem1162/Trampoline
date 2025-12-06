@@ -1,0 +1,38 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+public class Trampoline : MonoBehaviour
+{
+    // Метод, который исполняется, когда игрок вошёл в область триггера
+    void OnTriggerEnter(Collider other)
+    {
+        // Находим у объекта Player компонент Jump — он отвечает за прыжки персонажа
+        Jump jumpComponent = other.GetComponent<Jump>();
+
+        // Проверяем, что компонент Jump существует
+        if (jumpComponent != null)
+        {
+            // Присваиваем силе прыжка новое значение, которое больше нынешнего (10)
+            jumpComponent.jumpStrength = 10f;
+
+            Debug.Log("Сила прыжка увеличена до 10");
+        }
+    }
+
+    // Метод, который исполняется, когда игрок вышел из области триггера
+    void OnTriggerExit(Collider other)
+    {
+        // Находим у объекта Player компонент Jump — он отвечает за прыжки персонажа
+        Jump jumpComponent = other.GetComponent<Jump>();
+
+        // Проверяем, что компонент Jump существует
+        if (jumpComponent != null)
+        {
+            // Присваиваем силе прыжка прежнее значение — 2
+            jumpComponent.jumpStrength = 2f;
+
+            Debug.Log("Сила прыжка возвращена к значению 2");
+        }
+    }
+}
